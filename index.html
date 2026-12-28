@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intervals</title>
+</head>
+
+<body>
+    <h1 id="counter">0</h1>
+    <button id="start" onclick="start()">Start</button>
+    <button id="stop" onclick="stop()">Stop</button>
+    <button id="reset" onclick="reset()">Reset</button>
+    <button id="2x" onclick="half()">2x</button>
+    <button id="-2x" onclick="double()">-2x</button>
+
+
+    <script>
+        let counter = document.getElementById("counter")
+        let timeId = null;
+        let timeId2 = null;
+        let timeId3 = null;
+        let num = 0;
+        function start() {
+            clearInterval(timeId2)
+            clearInterval(timeId3)
+
+            timeId2 = null;
+            timeId3 = null;
+
+            if (timeId != null) {
+                return
+            }
+            timeId = setInterval(function () {
+                num++;
+                counter.innerText = num
+
+            }, 1000)
+        }
+        function double() {
+            clearInterval(timeId)
+            clearInterval(timeId3)
+            timeId = null;
+
+            timeId3 = null;
+            if (timeId2 != null) {
+                return
+            }
+            timeId2 = setInterval(function () {
+                num++;
+                counter.innerText = num
+                console.log("double")
+
+            }, 2000)
+        }
+        function half() {
+            clearInterval(timeId)
+            clearInterval(timeId2)
+            timeId = null;
+            timeId2 = null;
+
+            if (timeId3 != null) {
+                return
+            }
+            timeId3 = setInterval(function () {
+                num++;
+                counter.innerText = num
+                console.log("half")
+
+            }, 500)
+        }
+        function stop() {
+            clearInterval(timeId)
+            clearInterval(timeId2)
+            clearInterval(timeId3)
+            timeId = null
+            timeId = null
+            timeId2 = null;
+            timeId3 = null;
+        }
+        function reset() {
+            clearInterval(timeId)
+            clearInterval(timeId2)
+            clearInterval(timeId3)
+            timeId = null
+            timeId2 = null;
+            timeId3 = null;
+            num = 0
+            counter.innerText = 0
+        }
+    </script>
+</body>
+
+</html>
