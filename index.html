@@ -50,8 +50,6 @@
             timeId2 = setInterval(function () {
                 num++;
                 counter.innerText = num
-                console.log("double")
-
             }, 2000)
         }
         function half() {
@@ -66,15 +64,17 @@
             timeId3 = setInterval(function () {
                 num++;
                 counter.innerText = num
+
                 console.log("half")
 
             }, 500)
+            counter.innerText.style.color = "green"
         }
         function stop() {
             clearInterval(timeId)
             clearInterval(timeId2)
             clearInterval(timeId3)
-            timeId = null
+            timeId = null;
             timeId2 = null;
             timeId3 = null;
         }
@@ -82,7 +82,7 @@
             clearInterval(timeId)
             clearInterval(timeId2)
             clearInterval(timeId3)
-            timeId = null
+            timeId = null;
             timeId2 = null;
             timeId3 = null;
             num = 0
